@@ -216,6 +216,8 @@ public class SidebarInjectionMiddleware
         if (path.Contains("/socket", StringComparison.OrdinalIgnoreCase)) return false;
         if (path.Contains("/System/", StringComparison.OrdinalIgnoreCase)) return false;
         if (path.Contains("/Videos/", StringComparison.OrdinalIgnoreCase)) return false;
+        // Zooid streams must not be buffered
+        if (path.Contains("/zooid/", StringComparison.OrdinalIgnoreCase)) return false;
         if (path.Contains("/Audio/", StringComparison.OrdinalIgnoreCase)) return false;
         if (path.Contains("/Images/", StringComparison.OrdinalIgnoreCase)) return false;
 
