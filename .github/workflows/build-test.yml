@@ -1,0 +1,22 @@
+name: Build test
+on:
+  push:
+    branches: [fix-zooid-streaming]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build Jellyfin.Plugin.AchievementBadges -c Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AchievementBadges
+          path: "**/bin/Release/**/Jellyfin.Plugin.AchievementBadges.dll"
+          if-no-files-found: error
